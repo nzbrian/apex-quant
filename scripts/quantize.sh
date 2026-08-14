@@ -30,10 +30,10 @@ die()  { echo "ERROR: $*" >&2; exit 1; }
 info() { echo ">>> $*"; }
 
 # --- Defaults ---
-PROFILE="balanced"
+PROFILE="custom" #"balanced"
 CONFIG_FILE=""
 IMATRIX=""
-BASE_TYPE="Q6_K"
+BASE_TYPE="Q8_0" #"f16" #"Q6_K"
 NUM_LAYERS="${NUM_LAYERS:-40}"
 GENERATE_ONLY=false
 CONFIG_OUTPUT=""
@@ -148,7 +148,8 @@ info "Output:     $OUTPUT"
 [ -n "$IMATRIX" ] && info "Imatrix:    $IMATRIX"
 info "Config:     $TTFILE ($(wc -l < "$TTFILE") lines)"
 info ""
-
+info "$QUANTIZE" "${QUANT_ARGS[@]}" "$INPUT" "$OUTPUT" "$BASE_TYPE"
+info ""
 "$QUANTIZE" "${QUANT_ARGS[@]}" "$INPUT" "$OUTPUT" "$BASE_TYPE"
 
 info ""
